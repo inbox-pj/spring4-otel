@@ -1,0 +1,11 @@
+### Synchronous greeting endpoint
+GET http://localhost:8080/otel/v1/greet
+
+### Asynchronous greeting endpoint
+GET http://localhost:8080/otel/v1/async-greet
+
+### Fetch GitHub user (async)
+GET http://localhost:8080/otel/v1/user/inbox-pj
+
+### Fetch persons from database
+GET http://localhost:8080/person

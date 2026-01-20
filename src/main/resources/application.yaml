@@ -1,0 +1,71 @@
+#
+# Application configuration for spring4-otel
+#
+# - OpenTelemetry metrics, traces, and logs export endpoints
+# - Management endpoints and tracing configuration
+# - Logging levels for specific packages
+#
+
+spring:
+  application:
+    name: spring4-otel
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+  #  Exporting metrics
+  observations:
+    annotations:
+      enabled: true
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+  # Exporting traces
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+    # Exporting logs
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+
+server:
+  shutdown: immediate
+  port: 8080
+
+logging:
+  level:
+    org.cardconnect: TRACE
+    org.springframework.boot.actuator.autoconfigure.opentelemetry: TRACE
+    org.springframework.boot.docker.compose: TRACE
